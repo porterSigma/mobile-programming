@@ -1,0 +1,113 @@
+using UnityEngine;
+
+public class EnemyMovement : MonoBehaviour
+{
+    private Rigidbody m_RigidBody = null;
+    private EnemyPool m_EnemyPool = null;
+
+    [SerializeField]
+    private float m_InitialBouncingForce = 13f;
+    [SerializeField]
+    private float m_BouncingDecreaseRate = 0.85f;
+    [SerializeField]
+    private float m_MinimalBouncingForce = 8f;
+
+    private float currentBouncingForce;
+
+    [SerializeField]
+    private int direction = 1;
+
+    [SerializeField]
+    private float m_HorizontalSpeed = 5f;
+
+    private int id = 1; // 1 if Enemy1, 2 if Enemy2, 3 if Enemy3
+
+    private void Awake()
+    {
+        m_RigidBody = GetComponent<Rigidbody>();
+        m_EnemyPool = FindAnyObjectByType<EnemyPool>();
+        currentBouncingForce = m_InitialBouncingForce;
+    }
+
+    private void Update()
+    {
+        transform.position += (Vector3.right * direction * m_HorizontalSpeed * Time.deltaTime);
+    }
+
+    private void OnCollisionEnter(Collision collision)
+    {
+        if (collision.gameObject.CompareTag("HorizontalEdge"))
+        {
+            direction *= -1;
+        }
+
+
+        if (m_RigidBody != null && collision.gameObject.CompareTag("GroundEdge"))
+        {
+            m_RigidBody.AddForce(Vector3.up * currentBouncingForce, ForceMode.Impulse);
+
+            currentBouncingForce = Mathf.Max(currentBouncingForce * m_BouncingDecreaseRate, m_MinimalBouncingForce);
+        }
+
+
+        if (collision.gameObject.CompareTag("Spell") || collision.gameObject.CompareTag("Character"))
+        {
+            if (id == 1)
+            {
+                SpawnAndReplace(true);
+            }
+            else if (id == 2)
+            {
+                SpawnAndReplace(false);
+            }
+            else if (id == 3)
+            {
+                Destroy(gameObject);
+            }
+        }
+    }
+
+    public void SetDirection(int newDirection)
+    {
+        direction = newDirection;
+    }
+
+    public int GetId()
+    {
+        return id;
+    }
+
+    public void SetId(int newId)
+    {
+        id = newId;
+    }
+
+    public void SetBouncingForce(float newForce)
+    {
+        currentBouncingForce = newForce;
+    }
+
+    private void SpawnAndReplace(bool isEnemy1)
+    {
+        Vector3 position = transform.position;
+        GameObject e1 = null;
+        GameObject e2 = null;
+
+        if (isEnemy1)
+        {
+            e1 = m_EnemyPool.GetEnemy2(position);
+            e2 = m_EnemyPool.GetEnemy2(position);
+        }
+        else
+        {
+            e1 = m_EnemyPool.GetEnemy3(position);
+            e2 = m_EnemyPool.GetEnemy3(position);
+        }
+
+        e1.GetComponent<EnemyMovement>().SetDirection(-1);
+        e1.GetComponent<EnemyMovement>().SetBouncingForce(currentBouncingForce);
+        e2.GetComponent<EnemyMovement>().SetBouncingForce(currentBouncingForce);
+
+        Destroy(gameObject);
+    }
+}
