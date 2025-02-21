@@ -41,7 +41,7 @@ public class CharacterMovement : MonoBehaviour
         }
     }
 
-    void Update()
+    void FixedUpdate()
     {
         float horizontal = Input.GetAxis("Horizontal");
 
@@ -54,7 +54,7 @@ public class CharacterMovement : MonoBehaviour
             if (horizontal < 0) horizontal = 0;
         }
 
-        float horizontalOffset = m_Speed * Time.deltaTime * horizontal;
+        float horizontalOffset = m_Speed * Time.fixedDeltaTime * horizontal;
 
         Vector3 offset3d = new Vector3(horizontalOffset, 0, 0);
 
