@@ -29,9 +29,9 @@ public class EnemyMovement : MonoBehaviour
         currentBouncingForce = m_InitialBouncingForce;
     }
 
-    private void Update()
+    private void FixedUpdate()
     {
-        transform.position += (Vector3.right * direction * m_HorizontalSpeed * Time.deltaTime);
+        transform.position += (Vector3.right * direction * m_HorizontalSpeed * Time.fixedDeltaTime);
     }
 
     private void OnCollisionEnter(Collision collision)
