@@ -3,6 +3,7 @@ using System.Collections;
 using UnityEngine.Rendering;
 using UnityEngine.Rendering.PostProcessing;
 using UnityEngine.Rendering.Universal;
+using UnityEngine.UIElements;
 
 public class CharcterLife : MonoBehaviour
 {
@@ -12,9 +13,25 @@ public class CharcterLife : MonoBehaviour
     [SerializeField]
     private float invulnerabilityDuration = 2f;
 
+    [SerializeField]
+    private float gameOverFadingDuration = 3f;
+
     private Animator m_Animator = null;
 
     private BoxCollider m_BoxCollider = null;
+
+    [SerializeField]
+    private GameObject m_HitPointsUIContainter;
+
+    [SerializeField]
+    private GameObject m_GameOverUIContainter;
+
+    [SerializeField]
+    private GameObject m_MainMenuShortcutUI;
+
+    private GameObject m_HP = null;
+
+    private UnityEngine.UI.Image m_GameOver = null;
 
     private static int Animator_Hit = Animator.StringToHash("HIT");
     private static int Animator_Life = Animator.StringToHash("LIFE");
@@ -27,6 +44,7 @@ public class CharcterLife : MonoBehaviour
     {
         m_Animator = GetComponent<Animator>();
         m_BoxCollider = GetComponent<BoxCollider>();
+        m_GameOver = m_GameOverUIContainter.GetComponent<UnityEngine.UI.Image>();
     }
 
     void Start()
@@ -47,10 +65,14 @@ public class CharcterLife : MonoBehaviour
 
             if (m_Life == 0)
             {
+                GetComponent<CharacterHurtingSound>().LoosingEffect();
+
                 m_Animator.SetBool("IsDead", true);
             }
             else
             {
+                GetComponent<CharacterHurtingSound>().CryingEffect();
+
                 m_Animator.SetBool("IsHurt", true);
             }
 
@@ -60,6 +82,12 @@ public class CharcterLife : MonoBehaviour
                 m_BoxCollider.enabled = false;
             }
             StartCoroutine(InvulnerabilityTimer(invulnerabilityDuration));
+
+            m_HP = m_HitPointsUIContainter.transform.GetChild(m_Life).gameObject;
+            if (m_HP != null)
+            {
+                m_HP.GetComponent<UnityEngine.UI.Image>().enabled = false;
+            }
         }
     }
 
@@ -78,6 +106,11 @@ public class CharcterLife : MonoBehaviour
 
     public void EndGame()
     {
+        if(m_MainMenuShortcutUI != null)
+        {
+            m_MainMenuShortcutUI.SetActive(false);
+        }
+
         Time.timeScale = 0f;
 
         m_Animator.updateMode = AnimatorUpdateMode.UnscaledTime;
@@ -86,5 +119,24 @@ public class CharcterLife : MonoBehaviour
     public void GameOver()
     {
         m_Animator.enabled = false;
+        StartCoroutine(FadeInGameOver());
+    }
+
+    private IEnumerator FadeInGameOver()
+    {
+        if(m_GameOver != null)
+        {
+            float elapsedTime = 0f;
+            Color startColor = m_GameOver.color;
+            Color targetColor = new Color(m_GameOver.color.r, m_GameOver.color.g, m_GameOver.color.b, 1);
+
+            while (elapsedTime < gameOverFadingDuration)
+            {
+                m_GameOver.color = Color.Lerp(startColor, targetColor, elapsedTime / gameOverFadingDuration);
+                elapsedTime += Time.unscaledDeltaTime;
+                yield return null;
+            }
+            m_GameOver.color = targetColor;
+        }
     }
 }

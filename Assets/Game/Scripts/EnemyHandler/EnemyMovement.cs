@@ -39,6 +39,8 @@ public class EnemyMovement : MonoBehaviour
         if (collision.gameObject.CompareTag("HorizontalEdge"))
         {
             direction *= -1;
+
+            GetComponent<EnemyBouncingSound>().HorizontalBouncingEffect();
         }
 
 
@@ -47,11 +49,18 @@ public class EnemyMovement : MonoBehaviour
             m_RigidBody.AddForce(Vector3.up * currentBouncingForce, ForceMode.Impulse);
 
             currentBouncingForce = Mathf.Max(currentBouncingForce * m_BouncingDecreaseRate, m_MinimalBouncingForce);
+
+            GetComponent<EnemyBouncingSound>().GroundBouncingEffect();
         }
 
 
         if (collision.gameObject.CompareTag("Spell") || collision.gameObject.CompareTag("Character"))
         {
+            if(collision.gameObject.CompareTag("Spell"))
+            {
+                GetComponent<EnemyDyingSound>().DyingEffect();
+            }
+
             if (id == 1)
             {
                 SpawnAndReplace(true);

@@ -8,23 +8,18 @@ public class EnemyPool : MonoBehaviour
     [SerializeField]
     private Sprite enemy2Sprite;
     [SerializeField]
+    private AudioClip enemy2AudioClip;
+    [SerializeField]
     private Sprite enemy3Sprite;
+    [SerializeField]
+    private AudioClip enemy3AudioClip;
 
     private Queue<GameObject> enemy2Pool = new Queue<GameObject>();
     private Queue<GameObject> enemy3Pool = new Queue<GameObject>();
 
     private void OnDestroy()
     {
-        while (enemy2Pool.Count > 0)
-        {
-            GameObject enemy = enemy2Pool.Dequeue();
-            Destroy(enemy);
-        }
-        while (enemy3Pool.Count > 0)
-        {
-            GameObject enemy = enemy3Pool.Dequeue();
-            Destroy(enemy);
-        }
+        ClearPool();
     }
 
     public void ClearPool()
@@ -51,6 +46,7 @@ public class EnemyPool : MonoBehaviour
             enemy2.GetComponent<EnemyMovement>().SetId(2);
             enemy2.transform.localScale = enemy1.transform.localScale * 0.5f;
             enemy2.GetComponent<SpriteRenderer>().sprite = enemy2Sprite;
+            enemy2.GetComponent<EnemyDyingSound>().m_DyingEffect = enemy2AudioClip;
             enemy2.SetActive(false);
             enemy2Pool.Enqueue(enemy2);
         }
@@ -61,6 +57,7 @@ public class EnemyPool : MonoBehaviour
             enemy3.GetComponent<EnemyMovement>().SetId(3);
             enemy3.transform.localScale = enemy1.transform.localScale * 0.25f;
             enemy3.GetComponent<SpriteRenderer>().sprite = enemy3Sprite;
+            enemy3.GetComponent<EnemyDyingSound>().m_DyingEffect = enemy3AudioClip;
             enemy3.SetActive(false);
             enemy3Pool.Enqueue(enemy3);
         }

@@ -76,6 +76,7 @@ GameObject:
   - component: {fileID: 5788784554399814864}
   - component: {fileID: 7843958709854266436}
   - component: {fileID: 6599087746653179188}
+  - component: {fileID: 8281601348696362682}
   m_Layer: 7
   m_Name: Spell
   m_TagString: Spell
@@ -214,3 +215,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d87d321748c1b9046b7dbb999ca7c541, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!114 &8281601348696362682
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3676599451700333334}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e0797fffa9cbd354fb96f1f0f40e023f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_SpellEffect: {fileID: 8300000, guid: 7e7a0b99b0fe7704b8c9c40086f0fb6f, type: 3}

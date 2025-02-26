@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.Tilemaps;
+using static UnityEditor.Searcher.SearcherWindow.Alignment;
 
 public class CharacterMovement : MonoBehaviour
 {
@@ -7,7 +8,7 @@ public class CharacterMovement : MonoBehaviour
     private float m_Speed = 5f;
 
     [SerializeField]
-    private float edge = 1f;
+    private float edge = 0.7f;
 
     private Camera m_Camera = null;
     private Animator m_Animator = null;

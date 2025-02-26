@@ -13,6 +13,8 @@ GameObject:
   - component: {fileID: 5098002455515866678}
   - component: {fileID: 309357431832262776}
   - component: {fileID: 4830144861032294249}
+  - component: {fileID: 152269002242585558}
+  - component: {fileID: -9219894697756229725}
   m_Layer: 6
   m_Name: Enemy
   m_TagString: Enemy
@@ -155,3 +157,30 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
+--- !u!114 &152269002242585558
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8026014287101916943}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe5d4ad968720104480beac0d27185ea, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_DyingEffect: {fileID: 8300000, guid: 6a315383dd0fab4498d2f3db73e646c1, type: 3}
+--- !u!114 &-9219894697756229725
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8026014287101916943}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c2bd67fbbfbdebf438bb241ab5f20428, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_GroundBouncingEffect: {fileID: 8300000, guid: 2034cd3c680638e47b2d873db7505e78, type: 3}
+  m_HorizontalBouncingEffect: {fileID: 8300000, guid: 694e6a4953065974aaf5d6a147da0680, type: 3}
