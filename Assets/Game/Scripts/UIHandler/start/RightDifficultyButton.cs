@@ -17,13 +17,15 @@ public class RightDifficultyButton : MonoBehaviour
     {
         if(m_DifficultyText != null)
         {
-            if(m_DifficultyText.text == "Normal")
+            if (m_DifficultyText.text == "Normal")
             {
                 m_DifficultyText.text = "Hard";
+                DifficultyManager.Instance.SetDifficulty(DifficultyLevel.Hard);
             }
-            else if(m_DifficultyText.text == "Easy")
+            else if (m_DifficultyText.text == "Easy")
             {
                 m_DifficultyText.text = "Normal";
+                DifficultyManager.Instance.SetDifficulty(DifficultyLevel.Normal);
             }
         }
     }

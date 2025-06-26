@@ -4,11 +4,12 @@ using UnityEngine.Rendering;
 using UnityEngine.Rendering.PostProcessing;
 using UnityEngine.Rendering.Universal;
 using UnityEngine.UIElements;
+using UnityEngine.SceneManagement;
 
 public class CharcterLife : MonoBehaviour
 {
     [SerializeField]
-    private int m_Life = 3;
+    private int m_Life;
 
     [SerializeField]
     private float invulnerabilityDuration = 2f;
@@ -45,14 +46,29 @@ public class CharcterLife : MonoBehaviour
         m_Animator = GetComponent<Animator>();
         m_BoxCollider = GetComponent<BoxCollider>();
         m_GameOver = m_GameOverUIContainter.GetComponent<UnityEngine.UI.Image>();
+
+        if (DifficultyManager.Instance != null)
+        {
+            m_Life = DifficultyManager.Instance.GetCharacterLifes();
+        }
     }
 
     void Start()
     {
-        if(m_Animator != null)
+        if (m_Animator != null)
         {
             m_Animator.SetInteger("LIFE", m_Life);
         }
+
+        int totalIcons = m_HitPointsUIContainter.transform.childCount;
+
+        for (int i = 0; i < totalIcons; i++)
+        {
+            GameObject icon = m_HitPointsUIContainter.transform.GetChild(i).gameObject;
+            icon.GetComponent<UnityEngine.UI.Image>().enabled = (i < m_Life);
+        }
+
+        
     }
 
     private void OnCollisionEnter(Collision collision)
@@ -124,7 +140,7 @@ public class CharcterLife : MonoBehaviour
 
     private IEnumerator FadeInGameOver()
     {
-        if(m_GameOver != null)
+        if (m_GameOver != null)
         {
             float elapsedTime = 0f;
             Color startColor = m_GameOver.color;
@@ -137,6 +153,8 @@ public class CharcterLife : MonoBehaviour
                 yield return null;
             }
             m_GameOver.color = targetColor;
+            
+            SceneManager.LoadScene("start");
         }
     }
 }

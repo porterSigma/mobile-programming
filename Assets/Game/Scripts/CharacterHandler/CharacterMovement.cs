@@ -1,6 +1,4 @@
 using UnityEngine;
-using UnityEngine.Tilemaps;
-using static UnityEditor.Searcher.SearcherWindow.Alignment;
 
 public class CharacterMovement : MonoBehaviour
 {
@@ -44,7 +42,31 @@ public class CharacterMovement : MonoBehaviour
 
     void FixedUpdate()
     {
-        float horizontal = Input.GetAxis("Horizontal");
+        float horizontal = 0f;
+        
+        if (Input.touchCount > 0)
+        {
+            Touch touch = Input.GetTouch(0);
+            Vector2 touchPos = touch.position;
+
+            float screenWidth = Screen.width;
+
+            if (touch.phase == TouchPhase.Stationary || touch.phase == TouchPhase.Moved)
+            {
+                if (touchPos.x < screenWidth * 0.20f)
+                {
+                    horizontal = -1f;
+                }
+                else if (touchPos.x > screenWidth * 0.80f)
+                {
+                    horizontal = 1f;
+                }
+            }
+        }
+        else
+        {
+            horizontal = Input.GetAxis("Horizontal");
+        }
 
         if (transform.position.x > horizontalLimit)
         {
@@ -60,6 +82,8 @@ public class CharacterMovement : MonoBehaviour
         Vector3 offset3d = new Vector3(horizontalOffset, 0, 0);
 
         transform.position += offset3d;
+
+        transform.position = new Vector3(transform.position.x, -m_Camera.orthographicSize + edge, 0f);
 
         if (m_Animator != null)
         {

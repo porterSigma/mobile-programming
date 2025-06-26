@@ -1,6 +1,8 @@
-using System.Runtime.CompilerServices;
-using UnityEditor.Experimental.GraphView;
 using UnityEngine;
+
+#if UNITY_EDITOR
+using UnityEditor.Experimental.GraphView;
+#endif
 
 public class CharacterAttack : MonoBehaviour
 {
@@ -14,18 +16,59 @@ public class CharacterAttack : MonoBehaviour
     [SerializeField]
     private float m_SpellForce = 4f;
 
+    [SerializeField]
+    private float m_AttackCooldown;
+
+    private float m_LastAttackTime;
+    private bool centerTouch = false;
+
     private Rigidbody m_SpellRigidbody = null;
 
     void Awake()
     {
         m_Animator = GetComponent<Animator>();
+        m_LastAttackTime = Time.time;
+
+        if (DifficultyManager.Instance != null)
+        {
+            m_AttackCooldown = DifficultyManager.Instance.GetAttackCooldown();
+        }
     }
 
     void Update()
     {
-        bool attack = Input.GetKeyDown(KeyCode.Space);
-        
-        if(m_Animator != null && attack)
+        if (Input.touchCount > 0)
+        {
+            for (int i = 0; i < Input.touchCount; i++)
+            {
+                Touch touch = Input.GetTouch(i);
+
+                if (touch.phase == TouchPhase.Began)
+                {
+                    float x = touch.position.x;
+                    if (x > Screen.width * 0.20f && x < Screen.width * 0.80f)
+                    {
+                        TryAttack();
+                        break;
+                    }
+                }
+            }
+        }
+
+        if (Input.GetKeyDown(KeyCode.Space))
+        {
+            TryAttack();
+        }
+    }
+
+    private void TryAttack()
+    {
+        if (Time.time - m_LastAttackTime < m_AttackCooldown)
+            return;
+
+        m_LastAttackTime = Time.time;
+
+        if (m_Animator != null)
         {
             AnimatorStateInfo m_StateInfo = m_Animator.GetCurrentAnimatorStateInfo(0);
 
@@ -47,14 +90,17 @@ public class CharacterAttack : MonoBehaviour
     {
         GameObject spell = m_SpellPool.GetSpell();
 
-        if(spell != null)
+        if (spell != null)
         {
-            m_SpellRigidbody = spell.GetComponent<Rigidbody>(); 
+            m_SpellRigidbody = spell.GetComponent<Rigidbody>();
 
             spell.transform.position = transform.position;
 
-            if(m_SpellRigidbody != null)
+            if (m_SpellRigidbody != null)
             {
+                m_SpellRigidbody.linearVelocity = Vector3.zero;
+                m_SpellRigidbody.angularVelocity = Vector3.zero;
+
                 m_SpellRigidbody.AddForce(Vector3.up * m_SpellForce, ForceMode.Impulse);
             }
         }

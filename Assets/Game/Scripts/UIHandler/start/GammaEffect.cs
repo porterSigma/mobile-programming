@@ -5,10 +5,9 @@ using UnityEngine.Rendering.PostProcessing;
 public class GammaEffect : MonoBehaviour
 {
     [SerializeField]
-    private UnityEngine.UI.Slider m_GammaSlider;
+    private UnityEngine.UI.Slider m_GammaSlider = null;
 
     private PostProcessVolume m_PostProcessVolume = null;
-
     private AutoExposure m_AutoExposure = null;
 
     private const string GammaKey = "Gamma";
@@ -20,20 +19,23 @@ public class GammaEffect : MonoBehaviour
         {
             m_PostProcessVolume.profile.TryGetSettings(out m_AutoExposure);
         }
-    }
 
-    void Start()
-    {
         float savedGamma = PlayerPrefs.GetFloat(GammaKey, 1.0f);
         ChangeGamma(savedGamma);
 
-        m_GammaSlider.value = savedGamma;
-        m_GammaSlider.onValueChanged.AddListener(ChangeGamma);
+        if (m_GammaSlider)
+        {
+            m_GammaSlider.value = savedGamma;
+            m_GammaSlider.onValueChanged.AddListener(ChangeGamma);
+        }
     }
 
-    void ChangeGamma(float value)
+    public void ChangeGamma(float value)
     {
-        m_AutoExposure.keyValue.value = value;
+        if (m_AutoExposure != null)
+        {
+            m_AutoExposure.keyValue.value = value;
+        }
 
         PlayerPrefs.SetFloat(GammaKey, value);
         PlayerPrefs.Save();

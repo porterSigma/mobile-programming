@@ -3,8 +3,28 @@
   "WorkspaceRootPath": "F:\\Master\\Mobile_Programming\\Ghost\u0027n Castle\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{4DF77EA1-35B4-B1CF-4F2F-99E927E883E9}|Assembly-CSharp.csproj|f:\\master\\mobile_programming\\ghost\u0027n castle\\assets\\game\\scripts\\canvashandler\\uisafeareahandler.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{4DF77EA1-35B4-B1CF-4F2F-99E927E883E9}|Assembly-CSharp.csproj|solutionrelative:assets\\game\\scripts\\canvashandler\\uisafeareahandler.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{4DF77EA1-35B4-B1CF-4F2F-99E927E883E9}|Assembly-CSharp.csproj|f:\\master\\mobile_programming\\ghost\u0027n castle\\assets\\game\\scripts\\spellhandler\\spellbloomeffect.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{4DF77EA1-35B4-B1CF-4F2F-99E927E883E9}|Assembly-CSharp.csproj|solutionrelative:assets\\game\\scripts\\spellhandler\\spellbloomeffect.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|F:\\Master\\Mobile_Programming\\Ghost\u0027n Castle\\Library\\PackageCache\\com.unity.render-pipelines.universal\\Shaders\\Lit.shader||{3B902123-F8A7-4915-9F01-361F908088D0}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:Library\\PackageCache\\com.unity.render-pipelines.universal\\Shaders\\Lit.shader||{3B902123-F8A7-4915-9F01-361F908088D0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{4DF77EA1-35B4-B1CF-4F2F-99E927E883E9}|Assembly-CSharp.csproj|F:\\Master\\Mobile_Programming\\Ghost\u0027n Castle\\assets\\game\\scripts\\characterhandler\\charactermovement.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{4DF77EA1-35B4-B1CF-4F2F-99E927E883E9}|Assembly-CSharp.csproj|solutionrelative:assets\\game\\scripts\\characterhandler\\charactermovement.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{4DF77EA1-35B4-B1CF-4F2F-99E927E883E9}|Assembly-CSharp.csproj|F:\\Master\\Mobile_Programming\\Ghost\u0027n Castle\\assets\\game\\scripts\\characterhandler\\charcterlife.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{4DF77EA1-35B4-B1CF-4F2F-99E927E883E9}|Assembly-CSharp.csproj|solutionrelative:assets\\game\\scripts\\characterhandler\\charcterlife.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{4DF77EA1-35B4-B1CF-4F2F-99E927E883E9}|Assembly-CSharp.csproj|F:\\Master\\Mobile_Programming\\Ghost\u0027n Castle\\assets\\game\\scripts\\uihandler\\uisafeareahandler.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{4DF77EA1-35B4-B1CF-4F2F-99E927E883E9}|Assembly-CSharp.csproj|solutionrelative:assets\\game\\scripts\\uihandler\\uisafeareahandler.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|F:\\Master\\Mobile_Programming\\Ghost\u0027n Castle\\Assets\\Game\\Scripts\\CanvasHandler\\UISafeAreaHandler.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:Assets\\Game\\Scripts\\CanvasHandler\\UISafeAreaHandler.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     }
   ],
   "DocumentGroupContainers": [
@@ -19,6 +39,68 @@
             {
               "$type": "Document",
               "DocumentIndex": 0,
+              "Title": "SpellBloomEffect.cs",
+              "DocumentMoniker": "F:\\Master\\Mobile_Programming\\Ghost\u0027n Castle\\Assets\\Game\\Scripts\\SpellHandler\\SpellBloomEffect.cs",
+              "RelativeDocumentMoniker": "Assets\\Game\\Scripts\\SpellHandler\\SpellBloomEffect.cs",
+              "ToolTip": "F:\\Master\\Mobile_Programming\\Ghost\u0027n Castle\\Assets\\Game\\Scripts\\SpellHandler\\SpellBloomEffect.cs",
+              "RelativeToolTip": "Assets\\Game\\Scripts\\SpellHandler\\SpellBloomEffect.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-06-22T09:23:42.048Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "Lit.shader",
+              "DocumentMoniker": "F:\\Master\\Mobile_Programming\\Ghost\u0027n Castle\\Library\\PackageCache\\com.unity.render-pipelines.universal\\Shaders\\Lit.shader",
+              "RelativeDocumentMoniker": "Library\\PackageCache\\com.unity.render-pipelines.universal\\Shaders\\Lit.shader",
+              "ToolTip": "F:\\Master\\Mobile_Programming\\Ghost\u0027n Castle\\Library\\PackageCache\\com.unity.render-pipelines.universal\\Shaders\\Lit.shader",
+              "RelativeToolTip": "Library\\PackageCache\\com.unity.render-pipelines.universal\\Shaders\\Lit.shader",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.002777|",
+              "WhenOpened": "2025-06-22T09:08:53.783Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "CharacterMovement.cs",
+              "DocumentMoniker": "F:\\Master\\Mobile_Programming\\Ghost\u0027n Castle\\Assets\\Game\\Scripts\\CharacterHandler\\CharacterMovement.cs",
+              "RelativeDocumentMoniker": "Assets\\Game\\Scripts\\CharacterHandler\\CharacterMovement.cs",
+              "ToolTip": "F:\\Master\\Mobile_Programming\\Ghost\u0027n Castle\\Assets\\Game\\Scripts\\CharacterHandler\\CharacterMovement.cs",
+              "RelativeToolTip": "Assets\\Game\\Scripts\\CharacterHandler\\CharacterMovement.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAACkAAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-02-26T18:07:28.053Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "CharcterLife.cs",
+              "DocumentMoniker": "F:\\Master\\Mobile_Programming\\Ghost\u0027n Castle\\Assets\\Game\\Scripts\\CharacterHandler\\CharcterLife.cs",
+              "RelativeDocumentMoniker": "Assets\\Game\\Scripts\\CharacterHandler\\CharcterLife.cs",
+              "ToolTip": "F:\\Master\\Mobile_Programming\\Ghost\u0027n Castle\\Assets\\Game\\Scripts\\CharacterHandler\\CharcterLife.cs",
+              "RelativeToolTip": "Assets\\Game\\Scripts\\CharacterHandler\\CharcterLife.cs",
+              "ViewState": "AgIAAFwAAAAAAAAAAAAwwH8AAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-02-26T18:02:18.901Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "UISafeAreaHandler.cs",
+              "DocumentMoniker": "F:\\Master\\Mobile_Programming\\Ghost\u0027n Castle\\Assets\\Game\\Scripts\\UIHandler\\UISafeAreaHandler.cs",
+              "RelativeDocumentMoniker": "Assets\\Game\\Scripts\\UIHandler\\UISafeAreaHandler.cs",
+              "ToolTip": "F:\\Master\\Mobile_Programming\\Ghost\u0027n Castle\\Assets\\Game\\Scripts\\UIHandler\\UISafeAreaHandler.cs",
+              "RelativeToolTip": "Assets\\Game\\Scripts\\UIHandler\\UISafeAreaHandler.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABYAAAAxAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-02-26T17:58:23.281Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
               "Title": "UISafeAreaHandler.cs",
               "DocumentMoniker": "F:\\Master\\Mobile_Programming\\Ghost\u0027n Castle\\Assets\\Game\\Scripts\\CanvasHandler\\UISafeAreaHandler.cs",
               "RelativeDocumentMoniker": "Assets\\Game\\Scripts\\CanvasHandler\\UISafeAreaHandler.cs",
@@ -26,8 +108,7 @@
               "RelativeToolTip": "Assets\\Game\\Scripts\\CanvasHandler\\UISafeAreaHandler.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-02-26T17:58:11.203Z",
-              "EditorCaption": ""
+              "WhenOpened": "2025-02-26T17:58:11.203Z"
             }
           ]
         }

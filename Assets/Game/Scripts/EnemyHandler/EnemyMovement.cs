@@ -22,11 +22,14 @@ public class EnemyMovement : MonoBehaviour
 
     private int id = 1; // 1 if Enemy1, 2 if Enemy2, 3 if Enemy3
 
+    static public int diedcount;
+
     private void Awake()
     {
         m_RigidBody = GetComponent<Rigidbody>();
         m_EnemyPool = FindAnyObjectByType<EnemyPool>();
         currentBouncingForce = m_InitialBouncingForce;
+        diedcount = 0;
     }
 
     private void FixedUpdate()
@@ -36,17 +39,24 @@ public class EnemyMovement : MonoBehaviour
 
     private void OnCollisionEnter(Collision collision)
     {
-        if (collision.gameObject.CompareTag("HorizontalEdge"))
+        if (m_RigidBody != null && collision.gameObject.CompareTag("GroundEdge"))
+        {
+            m_RigidBody.AddForce(Vector3.up * currentBouncingForce, ForceMode.Impulse);
+
+            currentBouncingForce = Mathf.Max(currentBouncingForce * m_BouncingDecreaseRate, m_MinimalBouncingForce);
+
+            GetComponent<EnemyBouncingSound>().GroundBouncingEffect();
+        }
+        else if (collision.gameObject.CompareTag("HorizontalEdge"))
         {
             direction *= -1;
 
             GetComponent<EnemyBouncingSound>().HorizontalBouncingEffect();
         }
-
-
-        if (m_RigidBody != null && collision.gameObject.CompareTag("GroundEdge"))
+        else if (m_RigidBody != null && collision.gameObject.CompareTag("RoofEdge"))
         {
-            m_RigidBody.AddForce(Vector3.up * currentBouncingForce, ForceMode.Impulse);
+
+            m_RigidBody.AddForce(Vector3.up * -(m_InitialBouncingForce / 4f), ForceMode.Impulse);
 
             currentBouncingForce = Mathf.Max(currentBouncingForce * m_BouncingDecreaseRate, m_MinimalBouncingForce);
 
@@ -56,10 +66,12 @@ public class EnemyMovement : MonoBehaviour
 
         if (collision.gameObject.CompareTag("Spell") || collision.gameObject.CompareTag("Character"))
         {
-            if(collision.gameObject.CompareTag("Spell"))
+            if (collision.gameObject.CompareTag("Spell"))
             {
                 GetComponent<EnemyDyingSound>().DyingEffect();
             }
+
+            ++diedcount;
 
             if (id == 1)
             {
@@ -113,9 +125,15 @@ public class EnemyMovement : MonoBehaviour
             e2 = m_EnemyPool.GetEnemy3(position);
         }
 
-        e1.GetComponent<EnemyMovement>().SetDirection(-1);
-        e1.GetComponent<EnemyMovement>().SetBouncingForce(currentBouncingForce);
-        e2.GetComponent<EnemyMovement>().SetBouncingForce(currentBouncingForce);
+        if (e1 != null)
+        {
+            e1.GetComponent<EnemyMovement>().SetDirection(-1);
+            e1.GetComponent<EnemyMovement>().SetBouncingForce(currentBouncingForce);
+        }
+        if (e2 != null)
+        {
+            e2.GetComponent<EnemyMovement>().SetBouncingForce(currentBouncingForce);
+        }
 
         Destroy(gameObject);
     }

@@ -1,0 +1,34 @@
+# ninja log v5
+112	1310	7726599190231886	GameActivity/CMakeFiles/game.dir/UGAConfiguration.cpp.o	3756bb30f2df2fd9
+318	1484	7726599192013264	GameActivity/CMakeFiles/game.dir/UGAInputKeyEvent.cpp.o	91546fe9b44e70b5
+197	1493	7726599192128315	GameActivity/CMakeFiles/game.dir/UGADebug.cpp.o	22e9bb7aeb8be8e6
+1190	1589	7726599193222948	FramePacing/CMakeFiles/swappywrapper.dir/UnitySwappyWrapper.cpp.o	f0a858eda094090d
+2	1789	7726599195147124	GameActivity/CMakeFiles/game.dir/UGAApplication.cpp.o	f2c5bf61ae8c465a
+727	1826	7726599195608164	GameActivity/CMakeFiles/game.dir/UGAEntry.cpp.o	60df39513b2912a5
+509	1901	7726599196315154	GameActivity/CMakeFiles/game.dir/UGAInput.cpp.o	3978734c699f8d25
+901	2032	7726599197644557	GameActivity/CMakeFiles/game.dir/UGASoftKeyboard.cpp.o	3d588bf6590b5c1c
+1061	2061	7726599197952720	GameActivity/CMakeFiles/game.dir/UGAInputMotionEvent.cpp.o	68e1c732c0c7db9e
+1590	2182	7726599199096585	F:/Master/Mobile_Programming/Ghost'n Castle/Library/Bee/Android/Prj/IL2CPP/Gradle/unityLibrary/build/intermediates/cxx/RelWithDebInfo/2n4p6i44/obj/arm64-v8a/libswappywrapper.so	ef7e8858f7fffddc
+2061	2378	7726599201008392	F:/Master/Mobile_Programming/Ghost'n Castle/Library/Bee/Android/Prj/IL2CPP/Gradle/unityLibrary/build/intermediates/cxx/RelWithDebInfo/2n4p6i44/obj/arm64-v8a/libgame.so	e16375de248ba649
+5	1499	7726614536241459	GameActivity/CMakeFiles/game.dir/UGAConfiguration.cpp.o	3756bb30f2df2fd9
+72	1501	7726614537563143	GameActivity/CMakeFiles/game.dir/UGADebug.cpp.o	22e9bb7aeb8be8e6
+152	1502	7726614539978479	GameActivity/CMakeFiles/game.dir/UGAApplication.cpp.o	f2c5bf61ae8c465a
+253	1504	7726614538551859	GameActivity/CMakeFiles/game.dir/UGAInputKeyEvent.cpp.o	91546fe9b44e70b5
+722	1542	7726614542403550	GameActivity/CMakeFiles/game.dir/UGAEntry.cpp.o	60df39513b2912a5
+502	1662	7726614543629286	GameActivity/CMakeFiles/game.dir/UGAInput.cpp.o	3978734c699f8d25
+1188	1708	7726614544133566	FramePacing/CMakeFiles/swappywrapper.dir/UnitySwappyWrapper.cpp.o	f0a858eda094090d
+875	1763	7726614544656719	GameActivity/CMakeFiles/game.dir/UGASoftKeyboard.cpp.o	3d588bf6590b5c1c
+1065	1832	7726614545335272	GameActivity/CMakeFiles/game.dir/UGAInputMotionEvent.cpp.o	68e1c732c0c7db9e
+1709	2422	7726614551181961	F:/Master/Mobile_Programming/Ghost'n Castle/Library/Bee/Android/Prj/IL2CPP/Gradle/unityLibrary/build/intermediates/cxx/RelWithDebInfo/2n4p6i44/obj/arm64-v8a/libswappywrapper.so	ef7e8858f7fffddc
+1833	2466	7726614551509254	F:/Master/Mobile_Programming/Ghost'n Castle/Library/Bee/Android/Prj/IL2CPP/Gradle/unityLibrary/build/intermediates/cxx/RelWithDebInfo/2n4p6i44/obj/arm64-v8a/libgame.so	e16375de248ba649
+4	1386	7726622327955931	GameActivity/CMakeFiles/game.dir/UGAApplication.cpp.o	f2c5bf61ae8c465a
+99	1388	7726622324076498	GameActivity/CMakeFiles/game.dir/UGAConfiguration.cpp.o	3756bb30f2df2fd9
+216	1390	7726622327945838	GameActivity/CMakeFiles/game.dir/UGADebug.cpp.o	22e9bb7aeb8be8e6
+336	1457	7726622329436713	GameActivity/CMakeFiles/game.dir/UGAInputKeyEvent.cpp.o	91546fe9b44e70b5
+1235	1575	7726622330713298	FramePacing/CMakeFiles/swappywrapper.dir/UnitySwappyWrapper.cpp.o	f0a858eda094090d
+556	1712	7726622332018342	GameActivity/CMakeFiles/game.dir/UGAEntry.cpp.o	60df39513b2912a5
+909	1974	7726622334689213	GameActivity/CMakeFiles/game.dir/UGAInputMotionEvent.cpp.o	68e1c732c0c7db9e
+756	2089	7726622335780718	GameActivity/CMakeFiles/game.dir/UGAInput.cpp.o	3978734c699f8d25
+1070	2099	7726622335956705	GameActivity/CMakeFiles/game.dir/UGASoftKeyboard.cpp.o	3d588bf6590b5c1c
+1576	2180	7726622336631773	F:/Master/Mobile_Programming/Ghost'n Castle/Library/Bee/Android/Prj/IL2CPP/Gradle/unityLibrary/build/intermediates/cxx/RelWithDebInfo/2n4p6i44/obj/arm64-v8a/libswappywrapper.so	ef7e8858f7fffddc
+2100	2515	7726622340020719	F:/Master/Mobile_Programming/Ghost'n Castle/Library/Bee/Android/Prj/IL2CPP/Gradle/unityLibrary/build/intermediates/cxx/RelWithDebInfo/2n4p6i44/obj/arm64-v8a/libgame.so	e16375de248ba649

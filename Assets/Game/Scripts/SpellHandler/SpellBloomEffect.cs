@@ -1,45 +1,29 @@
 using UnityEngine;
-using UnityEngine.Rendering;
-using UnityEngine.Rendering.PostProcessing;
 
 public class SpellBloomEffect : MonoBehaviour
 {
-    private PostProcessVolume m_PostProcessVolume = null;
-    private Bloom m_Bloom = null;
-
     [SerializeField]
-    private float pulseSpeed = 45f;
+    private float pulseSpeed = 3f;
 
-    private void Awake()
-    {
-        m_PostProcessVolume = GetComponent<PostProcessVolume>();
-        m_PostProcessVolume.enabled = false;
-    }
+    private float timer = 0f;
 
-    private void OnEnable()
-    {
-        m_PostProcessVolume.enabled = true;
-    }
+    private Material m_Mat;
+
+    private Color m_OriginalColor;
 
     void Start()
     {
-        if (m_PostProcessVolume != null)
-        {
-            m_PostProcessVolume.profile.TryGetSettings(out m_Bloom);
-        }
+        m_Mat = GetComponent<SpriteRenderer>().material;
+        m_OriginalColor = m_Mat.GetColor("_EmissionColor");
     }
 
     void Update()
     {
-        if (m_Bloom != null)
+        timer += Time.deltaTime;
+        if (m_Mat != null)
         {
-            float newIntensity = 65f + Mathf.PingPong(Time.time * pulseSpeed, 20f);
-            m_Bloom.intensity.value = newIntensity;
+            float intensity = Mathf.Lerp(0.5f, 1.5f, Mathf.PingPong(timer * pulseSpeed, 1f));
+            m_Mat.SetColor("_EmissionColor", m_OriginalColor * intensity);
         }
-    }
-
-    private void OnDisable()
-    {
-        m_PostProcessVolume.enabled = false;
     }
 }

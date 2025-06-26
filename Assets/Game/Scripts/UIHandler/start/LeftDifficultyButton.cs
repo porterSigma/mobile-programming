@@ -19,10 +19,12 @@ public class LeftDifficultyButton : MonoBehaviour
             if (m_DifficultyText.text == "Normal")
             {
                 m_DifficultyText.text = "Easy";
+                DifficultyManager.Instance.SetDifficulty(DifficultyLevel.Easy);
             }
             else if (m_DifficultyText.text == "Hard")
             {
                 m_DifficultyText.text = "Normal";
+                DifficultyManager.Instance.SetDifficulty(DifficultyLevel.Normal);
             }
         }
     }
