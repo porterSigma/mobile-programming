@@ -50,14 +50,15 @@ public class CharacterMovement : MonoBehaviour
             Vector2 touchPos = touch.position;
 
             float screenWidth = Screen.width;
+            float screenHeight = Screen.height;
 
             if (touch.phase == TouchPhase.Stationary || touch.phase == TouchPhase.Moved)
             {
-                if (touchPos.x < screenWidth * 0.20f)
+                if (touchPos.x < screenWidth * 0.15f && touchPos.y < screenHeight * 0.33f)
                 {
                     horizontal = -1f;
                 }
-                else if (touchPos.x > screenWidth * 0.80f)
+                else if (touchPos.x > screenWidth * 0.85f && touchPos.y < screenHeight * 0.33f)
                 {
                     horizontal = 1f;
                 }

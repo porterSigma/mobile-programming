@@ -56,5 +56,5 @@
         "temp/": true,
         "Temp/": true
     },
-    "dotnet.defaultSolution": "Ghost'n Castle.sln"
+    "dotnet.defaultSolution": "Ghost'nCastle.sln"
 }

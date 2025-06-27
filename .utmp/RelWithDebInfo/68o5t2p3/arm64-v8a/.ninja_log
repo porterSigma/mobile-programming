@@ -1,0 +1,12 @@
+# ninja log v5
+365	850	7727307741857011	FramePacing/CMakeFiles/swappywrapper.dir/UnitySwappyWrapper.cpp.o	60b0410f7a90f03b
+256	1940	7727307752755146	GameActivity/CMakeFiles/game.dir/UGAEntry.cpp.o	67318ac67b94da66
+302	1949	7727307752679597	GameActivity/CMakeFiles/game.dir/UGAInputMotionEvent.cpp.o	61ba552eb32446d
+186	1961	7727307752981808	GameActivity/CMakeFiles/game.dir/UGAInputKeyEvent.cpp.o	23b5ca477fed93b1
+4	1983	7727307753279757	GameActivity/CMakeFiles/game.dir/UGAConfiguration.cpp.o	580e2f3fbd52e2a5
+855	2038	7727307753843185	C:/Master/Projects/MobileProgramming/Ghost'nCastle/Library/Bee/Android/Prj/IL2CPP/Gradle/unityLibrary/build/intermediates/cxx/RelWithDebInfo/68o5t2p3/obj/arm64-v8a/libswappywrapper.so	ee15c8a650a823fb
+335	2112	7727307754703378	GameActivity/CMakeFiles/game.dir/UGASoftKeyboard.cpp.o	eda6c72356247539
+77	2199	7727307755560249	GameActivity/CMakeFiles/game.dir/UGADebug.cpp.o	2f14b3e75e289dc2
+218	2399	7727307757584664	GameActivity/CMakeFiles/game.dir/UGAInput.cpp.o	c187e4412c759f57
+160	2767	7727307761140658	GameActivity/CMakeFiles/game.dir/UGAApplication.cpp.o	564253ce03b8d9cd
+2768	3198	7727307765444513	C:/Master/Projects/MobileProgramming/Ghost'nCastle/Library/Bee/Android/Prj/IL2CPP/Gradle/unityLibrary/build/intermediates/cxx/RelWithDebInfo/68o5t2p3/obj/arm64-v8a/libgame.so	58e303190bc53019

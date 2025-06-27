@@ -20,7 +20,6 @@ public class CharacterAttack : MonoBehaviour
     private float m_AttackCooldown;
 
     private float m_LastAttackTime;
-    private bool centerTouch = false;
 
     private Rigidbody m_SpellRigidbody = null;
 
@@ -46,7 +45,7 @@ public class CharacterAttack : MonoBehaviour
                 if (touch.phase == TouchPhase.Began)
                 {
                     float x = touch.position.x;
-                    if (x > Screen.width * 0.20f && x < Screen.width * 0.80f)
+                    if (x > Screen.width * 0.15f && x < Screen.width * 0.85f || touch.position.y > Screen.height * 0.33f)
                     {
                         TryAttack();
                         break;
