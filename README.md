@@ -16,8 +16,8 @@ Movimento laterale e attacchi verticali contro nemici, con supporto desktop e mo
 ### 📱 Mobile
 | Azione      | Comando Touch                          |
 |-------------|-----------------------------------------|
-| Muovi       | Tocca sul lato sinistro o destro della parte bassa dello schermo |
-| Attacca     | Tocca la parte centrale dello schermo o la parte superiore dei lati |
+| Muovi       | Joystick bidirezionale in basso a sinistra |
+| Attacca     | Qualsiasi altro punto dello schermo |
 
 ---
 
@@ -46,5 +46,5 @@ Modalità `Easy`
 
 ## ⚠️ Problemi Riscontrati
 
-Durante il primo avvio dell'applicazione, nelle opzioni, il gamma e il volume partono a valore massimo.
+Durante il primo avvio dell'applicazione, nelle opzioni, il gamma e il volume partono con il valore al massimo.
 È consigliato regolare entrambe le impostazioni a metà.
