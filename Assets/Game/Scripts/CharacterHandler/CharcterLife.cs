@@ -29,6 +29,8 @@ public class CharcterLife : MonoBehaviour
 
     [SerializeField]
     private GameObject m_MainMenuShortcutUI;
+    [SerializeField]
+    private GameObject m_JoystickShortcutUI;
 
     private GameObject m_HP = null;
 
@@ -125,6 +127,11 @@ public class CharcterLife : MonoBehaviour
         if(m_MainMenuShortcutUI != null)
         {
             m_MainMenuShortcutUI.SetActive(false);
+        }
+
+        if (m_JoystickShortcutUI != null)
+        {
+            m_JoystickShortcutUI.SetActive(false);
         }
 
         Time.timeScale = 0f;

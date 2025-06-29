@@ -49,11 +49,14 @@ public class GameManager : MonoBehaviour
                 m_EnemyNumber = DifficultyManager.Instance.GetEnemyNumberPlatforms();
             }
         }
+
+        EnemyMovement.diedcount = 0;
+        Debug.Log("diedcount initialization");
     }
 
     private void Update()
     {
-        if (EnemyMovement.diedcount / 7 == m_EnemyNumber)
+        if (EnemyMovement.diedcount == m_EnemyNumber * 4)
         {
             if (SceneManager.GetActiveScene().name == "main")
             {

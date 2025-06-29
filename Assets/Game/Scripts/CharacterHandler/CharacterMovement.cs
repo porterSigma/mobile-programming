@@ -8,6 +8,9 @@ public class CharacterMovement : MonoBehaviour
     [SerializeField]
     private float edge = 0.7f;
 
+    [SerializeField]
+    private FixedJoystick m_Joystick;
+
     private Camera m_Camera = null;
     private Animator m_Animator = null;
     private SpriteRenderer m_SpriteRenderer = null;
@@ -43,26 +46,10 @@ public class CharacterMovement : MonoBehaviour
     void FixedUpdate()
     {
         float horizontal = 0f;
-        
-        if (Input.touchCount > 0)
+
+        if (m_Joystick != null && Input.touchCount > 0)
         {
-            Touch touch = Input.GetTouch(0);
-            Vector2 touchPos = touch.position;
-
-            float screenWidth = Screen.width;
-            float screenHeight = Screen.height;
-
-            if (touch.phase == TouchPhase.Stationary || touch.phase == TouchPhase.Moved)
-            {
-                if (touchPos.x < screenWidth * 0.15f && touchPos.y < screenHeight * 0.33f)
-                {
-                    horizontal = -1f;
-                }
-                else if (touchPos.x > screenWidth * 0.85f && touchPos.y < screenHeight * 0.33f)
-                {
-                    horizontal = 1f;
-                }
-            }
+            horizontal = m_Joystick.Horizontal;
         }
         else
         {

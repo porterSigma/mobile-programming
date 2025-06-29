@@ -1277,6 +1277,7 @@ GameObject:
   - component: {fileID: 498285250}
   - component: {fileID: 498285252}
   - component: {fileID: 498285251}
+  - component: {fileID: 498285253}
   m_Layer: 5
   m_Name: Text
   m_TagString: Untagged
@@ -1345,6 +1346,18 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 498285249}
   m_CullTransparentMesh: 1
+--- !u!114 &498285253
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 498285249}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9cf0da89e96219c42b069f428287743b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &523386011
 GameObject:
   m_ObjectHideFlags: 0

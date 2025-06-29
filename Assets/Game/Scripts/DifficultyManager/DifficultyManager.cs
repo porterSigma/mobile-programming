@@ -1,3 +1,4 @@
+using System.Runtime.CompilerServices;
 using UnityEngine;
 
 public enum DifficultyLevel
@@ -32,6 +33,8 @@ public class DifficultyManager : MonoBehaviour
     public int normalEnemyCountPlatforms = 3;
     public int hardEnemyCountPlatforms = 4;
 
+    private const string DifficultyKey = "Difficulty";
+
     private void Awake()
     {
         if (Instance != null && Instance != this)
@@ -43,9 +46,36 @@ public class DifficultyManager : MonoBehaviour
         DontDestroyOnLoad(gameObject);
     }
 
+    void Start()
+    {
+        string alpha = PlayerPrefs.GetString(DifficultyKey, "Normal");
+
+        switch (alpha)
+        {
+            case "Easy":
+                {
+                    CurrentDifficulty = DifficultyLevel.Easy;
+                    break;
+                }
+            case "Normal":
+                {
+                    CurrentDifficulty = DifficultyLevel.Normal;
+                    break;
+                }
+            case "Hard":
+                {
+                    CurrentDifficulty = DifficultyLevel.Hard;
+                    break;
+                }
+        }   
+    }
+
     public void SetDifficulty(DifficultyLevel difficulty)
     {
         CurrentDifficulty = difficulty;
+
+        PlayerPrefs.SetString(DifficultyKey, CurrentDifficulty.ToString());
+        PlayerPrefs.Save();
     }
 
     public int GetCharacterLifes()

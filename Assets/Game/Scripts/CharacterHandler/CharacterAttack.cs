@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.EventSystems;
 
 #if UNITY_EDITOR
 using UnityEditor.Experimental.GraphView;
@@ -42,14 +43,10 @@ public class CharacterAttack : MonoBehaviour
             {
                 Touch touch = Input.GetTouch(i);
 
-                if (touch.phase == TouchPhase.Began)
+                if (touch.phase == TouchPhase.Began && !EventSystem.current.IsPointerOverGameObject(touch.fingerId))
                 {
-                    float x = touch.position.x;
-                    if (x > Screen.width * 0.15f && x < Screen.width * 0.85f || touch.position.y > Screen.height * 0.33f)
-                    {
-                        TryAttack();
-                        break;
-                    }
+                    TryAttack();
+                    break;
                 }
             }
         }

@@ -29,7 +29,6 @@ public class EnemyMovement : MonoBehaviour
         m_RigidBody = GetComponent<Rigidbody>();
         m_EnemyPool = FindAnyObjectByType<EnemyPool>();
         currentBouncingForce = m_InitialBouncingForce;
-        diedcount = 0;
     }
 
     private void FixedUpdate()
@@ -71,8 +70,6 @@ public class EnemyMovement : MonoBehaviour
                 GetComponent<EnemyDyingSound>().DyingEffect();
             }
 
-            ++diedcount;
-
             if (id == 1)
             {
                 SpawnAndReplace(true);
@@ -84,6 +81,7 @@ public class EnemyMovement : MonoBehaviour
             else if (id == 3)
             {
                 Destroy(gameObject);
+                ++diedcount;
             }
         }
     }
